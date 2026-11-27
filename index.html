@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三花身上那块橘</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f3efe8; color: #2a2522; line-height: 1.6; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 20px 14px 40px; }
+  h1 { font-size: 26px; letter-spacing: 1px; }
+  .lead { color: #5b524b; font-size: 14px; margin: 4px 0 14px; }
+  .card { background: #fff; border-radius: 12px; padding: 14px; border: 1px solid #e0d7cb; margin-bottom: 14px; min-width: 0; }
+  .card h2 { font-size: 15px; font-weight: 600; margin-bottom: 8px; overflow-wrap: anywhere; }
+  label { font-size: 12px; color: #5b524b; display: block; overflow-wrap: anywhere; }
+  input, select { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid #c9bcae; border-radius: 6px; width: 100%; min-width: 0; background: #fff; }
+  .bad { border-color: #b3362b !important; background: #fff0ed !important; }
+  button { font: inherit; font-size: 13px; padding: 6px 11px; border-radius: 6px; border: 1px solid #9a4a14; background: #9a4a14; color: #fff; cursor: pointer; }
+  button.ghost { background: #fff; color: #9a4a14; }
+  .row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+  .err { display: none; background: #fff0ed; border: 1px solid #ecb4aa; color: #8e2318; border-radius: 8px; padding: 10px 12px; margin-bottom: 14px; overflow-wrap: anywhere; }
+  .muted { color: #6f655d; font-size: 12px; overflow-wrap: anywhere; }
+  .top3 { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) minmax(0, 1fr); gap: 8px 10px; }
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) 34px minmax(0, 1fr); gap: 8px; align-items: stretch; }
+  .x { display: flex; align-items: center; justify-content: center; font-size: 22px; color: #9a8b7c; }
+  .catc { border: 1px solid #e0d7cb; border-radius: 10px; padding: 10px; background: #fffaf3; min-width: 0; }
+  .catc .hd { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+  .catc .hd b { white-space: nowrap; }
+  .sw { width: 34px; height: 34px; border-radius: 50%; flex: none; border: 1px solid #cbbfae; }
+  .fld { margin-top: 6px; }
+  .car { margin-top: 4px; padding-left: 10px; border-left: 3px solid #eadfcd; }
+  .head { background: #3a2a20; color: #fbf3e8; border-color: #3a2a20; }
+  .head .muted { color: #d7c6b4; }
+  #big { font-size: 16px; overflow-wrap: anywhere; }
+  #facts { margin: 10px 0 0 18px; font-size: 13px; } #facts li { margin: 3px 0; overflow-wrap: anywhere; }
+  .grid100 { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; max-width: 560px; }
+  .grid100 i { display: block; aspect-ratio: 1; border-radius: 50%; border: 1px solid #cdbfae; }
+  .grid100 i.hit { border: 3px solid #2a2522; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 12px; }
+  .legend span { display: inline-flex; align-items: center; gap: 4px; overflow-wrap: anywhere; min-width: 0; }
+  .legend i { width: 12px; height: 12px; border-radius: 50%; flex: none; display: inline-block; border: 1px solid #cbbfae; }
+  .pun { border-collapse: collapse; font-size: 13px; }
+  .pun th, .pun td { border: 1px solid #e0d7cb; padding: 6px 8px; text-align: center; }
+  .pun td small { display: block; color: #6f655d; }
+  .bars .br { display: grid; grid-template-columns: 52px minmax(0, 1fr) 62px; gap: 8px; align-items: center; font-size: 13px; margin: 3px 0; font-variant-numeric: tabular-nums; }
+  .bars .br div { height: 14px; background: #f1e7da; border-radius: 4px; overflow: hidden; } .bars .br div i { display: block; height: 100%; background: #c06a24; }
+  .bars .br span:last-child { text-align: right; }
+  .tbl { overflow-x: auto; } table.t { border-collapse: collapse; width: 100%; font-size: 12px; font-variant-numeric: tabular-nums; }
+  table.t th, table.t td { border-bottom: 1px solid #eee5d9; padding: 5px 6px; text-align: right; white-space: nowrap; } table.t th:first-child, table.t td:first-child { text-align: left; }
+  table.t tr.hit td { background: #fdf1e2; font-weight: 600; }
+  .sug { display: flex; gap: 8px; align-items: center; margin: 6px 0; font-size: 13px; } .sug span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .sug button { flex: none; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+  @media (max-width: 720px) { .pair { grid-template-columns: minmax(0, 1fr); } .x { height: 20px; } .top3 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .top3 > div:first-child { grid-column: span 2; } h1 { font-size: 22px; } .two { grid-template-columns: minmax(0, 1fr); } .grid100 { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>三花身上那块橘</h1>
+  <p class="lead">家里或楼下的猫要生了，想知道会不会生出三花、橘猫或者蓝猫？把猫妈妈和猫爸爸的毛色选一下，看每只小猫各种毛色的机会、公母差在哪、一窝几只里至少有一只的机会。</p>
+
+  <div class="card">
+    <div class="top3">
+      <div><label for="label">这对猫（可空）</label><input id="label" maxlength="40"></div>
+      <div><label for="target">想要什么颜色</label><select id="target"></select></div>
+      <div><label for="litter">一窝几只</label><input id="litter" inputmode="numeric"></div>
+    </div>
+    <div class="row" id="presets"></div>
+  </div>
+
+  <div class="card">
+    <h2>两只猫长什么样（只选看得见的，拿不准的用「把握」填）</h2>
+    <div class="pair">
+      <div class="catc" id="cat-mom"></div>
+      <div class="x">×</div>
+      <div class="catc" id="cat-dad"></div>
+    </div>
+    <p class="muted" style="margin-top:8px">「藏着…的把握」：外表看不出来的隐性颜色，可能藏着也可能没有。爸妈或之前生过的小猫里出现过就填 100，完全不知道填 50。默认和预设都是虚构的例子。</p>
+  </div>
+
+  <div class="err" id="error"></div>
+
+  <div id="out">
+    <div class="card head">
+      <h2 id="title">结论</h2>
+      <div id="big"></div>
+      <ul id="facts"></ul>
+    </div>
+
+    <div class="card">
+      <h2>如果生 100 只（描黑边的是你想要的）</h2>
+      <div class="grid100" id="grid"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <div class="two">
+      <div class="card">
+        <h2>橘色为什么分公母</h2>
+        <div class="tbl"><table class="pun" id="pun"></table></div>
+        <p class="muted" style="margin-top:6px">橘色在 X 染色体上。母猫 XX 各从爸妈拿一条，公猫只有妈妈给的一条 X、爸爸给的是 Y。</p>
+      </div>
+      <div class="card">
+        <h2 id="barsTitle">一窝里有几只</h2>
+        <div class="bars" id="bars"></div>
+      </div>
+    </div>
+
+    <div class="card" id="sugCard">
+      <h2>换一只猫试试（点了直接改上面的选项）</h2>
+      <div id="sugs"></div>
+    </div>
+
+    <div class="card">
+      <h2>每种毛色</h2>
+      <div class="tbl"><table class="t" id="tbl"></table></div>
+    </div>
+
+    <div class="card">
+      <h2>带走</h2>
+      <div class="row">
+        <button id="dlPNG">结果卡 PNG</button><button id="dlCSV" class="ghost">表格 CSV</button><button id="dlMD" class="ghost">文字 MD</button><button id="dlJSON" class="ghost">备份 JSON</button>
+        <button id="reset" class="ghost">恢复默认</button>
+      </div>
+      <p class="muted" style="margin-top:8px">选项会自动存在这台设备的浏览器里，刷新后还在。</p>
+    </div>
+
+    <div class="card">
+      <h2>这页怎么算的、不管什么</h2>
+      <p class="muted">只看 6 个常见的毛色位点：纯白（显性白 W，盖住其他颜色）、橘色（X 染色体上的 O）、深浅（淡化 d）、黑还是巧克力（b）、虎斑纹（agouti，纯色是 a/a；橘猫总是看得出纹，所以「看得出虎斑」不算橘猫）、身上的白（白斑 S，没白 / 带点白 / 大片白按 ss / Ss / SS 粗分）。隐性颜色外表是显性的猫，按你填的「藏着的把握」算它是杂合子的机会；白猫底下的颜色按你选的算。小猫公母各半，各位点互不影响。一窝几只：爸妈藏没藏着对整窝是同一个事实，所以先按各种可能加权，再在每种可能下把每只当成互不相干。概率用分数精确算，显示四舍五入到 0.1%。<br>不管的：XXY 等染色体异常的公三花（很少见）、肉桂色、重点色、银色/金吉拉、长毛、白斑的实际大小分布、品种登记规则。这是按经典遗传规律推的机会，不是预测某一窝，也不替代兽医或繁育建议。</p>
+    </div>
+  </div>
+</div>
+
+  <script>
+/* 三花身上那块橘 · 计算核心（浏览器挂 window.AppCore，Node 用 module.exports）
+ * 两只猫的毛色 → 每只小猫各种毛色的机会（公母分开）→ 一窝几只里至少一只的机会。
+ * 概率全部用 BigInt 分数精确算，只在显示时四舍五入。 */
+(function (root) {
+  'use strict';
+  /* —— 分数 —— */
+  const big = (x) => (typeof x === 'bigint' ? x : BigInt(x));
+  function gcd(a, b) { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) { const t = a % b; a = b; b = t; } return a; }
+  function Fr(n, d) { n = big(n); d = big(d == null ? 1 : d); if (d === 0n) throw new Error('分母为 0'); if (d < 0n) { n = -n; d = -d; } const g = gcd(n, d) || 1n; return { n: n / g, d: d / g }; }
+  const ZERO = Fr(0), ONE = Fr(1), HALF = Fr(1, 2);
+  const add = (a, b) => Fr(a.n * b.d + b.n * a.d, a.d * b.d);
+  const sub = (a, b) => Fr(a.n * b.d - b.n * a.d, a.d * b.d);
+  const mul = (a, b) => Fr(a.n * b.n, a.d * b.d);
+  const cmp = (a, b) => { const x = a.n * b.d - b.n * a.d; return x > 0n ? 1 : x < 0n ? -1 : 0; };
+  const isZero = (a) => a.n === 0n;
+  function pow(a, k) { let r = ONE; for (let i = 0; i < k; i++) r = mul(r, a); return r; }
+  const toNum = (a) => Number(a.n) / Number(a.d);
+  /* 四舍五入到 digits 位小数的百分数（精确，半数进位） */
+  function pct(a, digits) {
+    digits = digits == null ? 1 : digits;
+    const k = 10n ** BigInt(digits);
+    const v = (2n * a.n * 100n * k + a.d) / (2n * a.d);
+    if (v === 0n && a.n > 0n) return '<' + (digits ? '0.' + '0'.repeat(digits - 1) + '1' : '1') + '%';
+    if (v === 100n * k && a.n < a.d) return '>' + (digits ? '99.' + '9'.repeat(digits) : '99') + '%';
+    const s = v.toString().padStart(digits + 1, '0');
+    return (digits ? s.slice(0, s.length - digits) + '.' + s.slice(s.length - digits) : s) + '%';
+  }
+  function dec(a, digits) {
+    const k = 10n ** BigInt(digits);
+    const v = (2n * a.n * k + a.d) / (2n * a.d);
+    const s = v.toString().padStart(digits + 1, '0');
+    return digits ? s.slice(0, s.length - digits) + '.' + s.slice(s.length - digits) : s;
+  }
+  function choose(n, k) { let r = 1n; for (let i = 1; i <= k; i++) r = r * BigInt(n - k + i) / BigInt(i); return r; }
+
+  /* —— 输入定义 —— */
+  const LOCI = ['W', 'O', 'D', 'B', 'A', 'S'];
+  const CARRY = { W: 'Wc', D: 'Dc', B: 'Bc', A: 'Ac' };
+  const OPT = {
+    W: [['no', '不是白猫'], ['yes', '纯白']],
+    momO: [['oo', '不带橘'], ['Oo', '橘黑相间（玳瑁/三花）'], ['OO', '橘猫']],
+    dadO: [['o', '不带橘'], ['O', '橘猫']],
+    D: [['dom', '深色（黑/橘）'], ['rec', '淡色（蓝/奶油）']],
+    B: [['dom', '黑系'], ['rec', '巧克力系']],
+    A: [['dom', '有虎斑纹'], ['rec', '纯色没纹']],
+    S: [['ss', '身上没白'], ['Ss', '带点白'], ['SS', '大片白']],
+  };
+  const LOCUS_NAME = { W: '是不是纯白', O: '橘色', D: '深浅', B: '黑还是巧克力', A: '虎斑纹', S: '身上的白' };
+  const CARRY_NAME = { W: '藏着别的颜色的把握', D: '藏着淡色的把握', B: '藏着巧克力的把握', A: '藏着纯色的把握' };
+  const TARGETS = [
+    ['calico', '三花（含淡三花）'], ['tortie', '玳瑁或三花'], ['orange', '橘或奶油'], ['black', '黑的（含黑虎斑、黑白）'],
+    ['dilute', '淡色（蓝、丁香、奶油、淡玳瑁）'], ['white', '纯白'], ['tabby', '看得出虎斑（不算橘）'], ['nowhite', '身上没白'],
+  ];
+  const TARGET_PRED = {
+    calico: (k) => !k.white && k.o === 'tortie' && k.s !== 'ss',
+    tortie: (k) => !k.white && k.o === 'tortie',
+    orange: (k) => !k.white && k.o === 'orange',
+    black: (k) => !k.white && k.o === 'non' && !k.dil && !k.choc,
+    dilute: (k) => !k.white && k.dil,
+    white: (k) => k.white,
+    tabby: (k) => !k.white && k.o !== 'orange' && k.tabby,
+    nowhite: (k) => !k.white && k.s === 'ss',
+  };
+  const MAX_LITTER = 12, MAX_N90 = 60;
+
+  const cat = (o) => Object.assign({ name: '', W: 'no', Wc: '50', O: 'oo', D: 'dom', Dc: '50', B: 'dom', Bc: '0', A: 'dom', Ac: '50', S: 'ss' }, o);
+  const DEFAULT = {
+    label: '楼下三花和隔壁黑白', target: 'calico', litter: '4',
+    mom: cat({ name: '花花', O: 'Oo', A: 'rec', S: 'Ss' }),
+    dad: cat({ name: '老黑', O: 'o', A: 'rec', S: 'Ss' }),
+  };
+  const PRESETS = [
+    ['默认：三花妈妈 × 黑白爸爸', DEFAULT],
+    ['橘爸爸 × 黑妈妈', { label: '橘爸爸配黑妈妈', target: 'tortie', litter: '4', mom: cat({ name: '小黑', O: 'oo', A: 'rec', Dc: '0' }), dad: cat({ name: '大橘', O: 'O', Dc: '0' }) }],
+    ['两只蓝猫', { label: '两只蓝猫', target: 'dilute', litter: '5', mom: cat({ name: '灰灰', D: 'rec', A: 'rec' }), dad: cat({ name: '蓝蓝', O: 'o', D: 'rec', A: 'rec' }) }],
+    ['白猫爸爸，看不出底色', { label: '白猫爸爸', target: 'white', litter: '4', mom: cat({ name: '橘子', O: 'OO', S: 'Ss' }), dad: cat({ name: '雪球', W: 'yes', Wc: '50', O: 'o' }) }],
+  ];
+
+  /* —— 校验 —— */
+  function parse(s) {
+    const errs = [];
+    const P = { label: String(s.label == null ? '' : s.label).trim(), target: s.target, cats: {} };
+    if (P.label.length > 20) errs.push({ f: 'label', m: '这件事的说明最多 20 个字。' });
+    if (!TARGET_PRED[P.target]) errs.push({ f: 'target', m: '「想要什么颜色」没选对。' });
+    const L = String(s.litter == null ? '' : s.litter).trim();
+    if (L === '') errs.push({ f: 'litter', m: '「一窝几只」没填。' });
+    else if (!/^\d+$/.test(L) || +L < 1 || +L > MAX_LITTER) errs.push({ f: 'litter', m: '「一窝几只」要是 1–' + MAX_LITTER + ' 的整数。' });
+    else P.litter = +L;
+    for (const who of ['mom', 'dad']) {
+      const c = s[who] || {}, W = who === 'mom' ? '妈妈' : '爸爸', o = {};
+      o.name = String(c.name == null ? '' : c.name).trim();
+      if (o.name.length > 12) errs.push({ f: who + '-name', m: W + '的名字最多 12 个字。' });
+      for (const l of LOCI) {
+        const opts = l === 'O' ? OPT[who + 'O'] : OPT[l];
+        if (!opts.some((x) => x[0] === c[l])) { errs.push({ f: who + '-' + l, m: W + '的「' + LOCUS_NAME[l] + '」没选对。' }); continue; }
+        o[l] = c[l];
+      }
+      for (const l of Object.keys(CARRY)) {
+        const k = CARRY[l];
+        const show = o[l] === (l === 'W' ? 'yes' : 'dom');
+        if (!show) continue;
+        const v = String(c[k] == null ? '' : c[k]).trim();
+        if (v === '') errs.push({ f: who + '-' + k, m: W + '的「' + CARRY_NAME[l] + '」没填（不知道就填 50）。' });
+        else if (!/^\d+$/.test(v) || +v > 100) errs.push({ f: who + '-' + k, m: W + '的「' + CARRY_NAME[l] + '」要是 0–100 的整数（%）。' });
+        else o[k] = Fr(+v, 100);
+      }
+      P.cats[who] = o;
+    }
+    return { P, errs };
+  }
+
+  /* —— 遗传 —— */
+  /* 隐性位点：显性外观的猫按「杂合的把握 c」，给出隐性配子的机会 c/2；隐性外观的猫只给隐性配子 */
+  function recGamete(c, l) { const domLook = c[l] === (l === 'W' ? 'yes' : 'dom'); return domLook ? mul(c[CARRY[l]], HALF) : ONE; }
+  const sGam = { ss: ZERO, Ss: HALF, SS: ONE };
+  const momOG = { oo: ZERO, Oo: HALF, OO: ONE };
+  function locusDist(P) {
+    const m = P.cats.mom, f = P.cats.dad;
+    const rec = {};
+    for (const l of ['W', 'D', 'B', 'A']) { const r = mul(recGamete(m, l), recGamete(f, l)); rec[l] = r; }
+    const pm = sGam[m.S], pf = sGam[f.S];
+    const SS = mul(pm, pf), ss = mul(sub(ONE, pm), sub(ONE, pf));
+    const S = { SS, ss, Ss: sub(sub(ONE, SS), ss) };
+    const mo = momOG[m.O], fo = f.O === 'O' ? ONE : ZERO;
+    const fOO = mul(mo, fo), foo = mul(sub(ONE, mo), sub(ONE, fo));
+    const O = { female: { orange: fOO, non: foo, tortie: sub(sub(ONE, fOO), foo) }, male: { orange: mo, non: sub(ONE, mo), tortie: ZERO } };
+    return { rec, S, O };
+  }
+  function phenoName(k) {
+    if (k.white) return '纯白';
+    const suf = { ss: '', Ss: '带白', SS: '大片白' }[k.s];
+    if (k.o === 'tortie') return (k.tabby ? '虎斑' : '') + (k.dil ? '淡' : '') + (k.s !== 'ss' ? '三花' : '玳瑁') + (k.choc ? '·巧克力底' : '') + (k.s === 'SS' ? '·大片白' : '');
+    if (k.o === 'orange') return (k.dil ? '奶油' : '橘') + suf;
+    return (k.choc ? (k.dil ? '丁香' : '巧克力') : (k.dil ? '蓝' : '黑')) + (k.tabby ? '虎斑' : '') + suf;
+  }
+  const bin = (r) => [[false, sub(ONE, r)], [true, r]];
+  function distribution(P) {
+    const D = locusDist(P), map = new Map();
+    for (const sex of ['female', 'male']) {
+      for (const o of ['orange', 'tortie', 'non']) {
+        const po = D.O[sex][o]; if (isZero(po)) continue;
+        for (const [white, pw] of bin(sub(ONE, D.rec.W))) {
+          if (isZero(pw)) continue;
+          for (const [dil, pd] of bin(D.rec.D)) {
+            if (isZero(pd)) continue;
+            for (const [choc, pb] of bin(D.rec.B)) {
+              if (isZero(pb)) continue;
+              for (const [solid, pa] of bin(D.rec.A)) {
+                if (isZero(pa)) continue;
+                for (const s of ['ss', 'Ss', 'SS']) {
+                  const ps = D.S[s]; if (isZero(ps)) continue;
+                  const k = { white, o, dil, choc, tabby: !solid, s };
+                  const name = phenoName(k);
+                  const p = mul(mul(mul(po, pw), mul(pd, pb)), mul(pa, ps));
+                  let e = map.get(name);
+                  if (!e) { e = { name, k, female: ZERO, male: ZERO }; map.set(name, e); }
+                  e[sex] = add(e[sex], p);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    const rows = [...map.values()].map((e) => Object.assign(e, { all: mul(add(e.female, e.male), HALF) }));
+    rows.sort((a, b) => cmp(b.all, a.all) || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
+    return { rows, loci: D };
+  }
+  function targetProb(rows, t) {
+    const pred = TARGET_PRED[t]; let f = ZERO, m = ZERO;
+    for (const r of rows) if (pred(r.k)) { f = add(f, r.female); m = add(m, r.male); }
+    return { female: f, male: m, all: mul(add(f, m), HALF) };
+  }
+  /* 解析式：只用各位点的机会直接算想要那种颜色（与 distribution 逐格相加互相核对） */
+  function targetDirect(D, t) {
+    const nw = D.rec.W, dl = D.rec.D, ch = D.rec.B, so = D.rec.A, notss = sub(ONE, D.S.ss);
+    const f = (sex) => {
+      const O = D.O[sex];
+      switch (t) {
+        case 'calico': return mul(mul(O.tortie, nw), notss);
+        case 'tortie': return mul(O.tortie, nw);
+        case 'orange': return mul(O.orange, nw);
+        case 'black': return mul(mul(O.non, nw), mul(sub(ONE, dl), sub(ONE, ch)));
+        case 'dilute': return mul(nw, dl);
+        case 'white': return sub(ONE, nw);
+        case 'tabby': return mul(mul(nw, sub(ONE, O.orange)), sub(ONE, so));
+        case 'nowhite': return mul(nw, D.S.ss);
+      }
+      throw new Error('未知目标');
+    };
+    const female = f('female'), male = f('male');
+    return { female, male, all: mul(add(female, male), HALF) };
+  }
+  /* 一窝 N 只：同一对爸妈，「藏没藏着」对整窝是同一个事实 → 按爸妈真实基因的各种可能加权（混合），
+   * 每种可能下各只独立。藏没藏着的把握是 0 或 100% 时就只有一种可能。 */
+  function parentCases(P) {
+    const per = {};
+    for (const l of ['W', 'D', 'B', 'A']) {
+      const opts = [];
+      const side = (c) => { const domLook = c[l] === (l === 'W' ? 'yes' : 'dom'); if (!domLook) return [[ONE, ONE]]; const k = c[CARRY[l]]; return [[k, HALF], [sub(ONE, k), ZERO]].filter((x) => !isZero(x[0])); };
+      for (const [wm, gm] of side(P.cats.mom)) for (const [wf, gf] of side(P.cats.dad)) {
+        const r = mul(gm, gf), w = mul(wm, wf);
+        const e = opts.find((o) => cmp(o.r, r) === 0);
+        if (e) e.w = add(e.w, w); else opts.push({ r, w });
+      }
+      per[l] = opts;
+    }
+    let cases = [{ w: ONE, rec: {} }];
+    for (const l of ['W', 'D', 'B', 'A']) {
+      const next = [];
+      for (const c of cases) for (const o of per[l]) next.push({ w: mul(c.w, o.w), rec: Object.assign({}, c.rec, { [l]: o.r }) });
+      cases = next;
+    }
+    return cases;
+  }
+  function litterStats(P, D, t, N) {
+    const cases = parentCases(P).map((c) => ({ w: c.w, p: targetDirect({ rec: c.rec, S: D.S, O: D.O }, t).all }));
+    const dist = [];
+    for (let k = 0; k <= N; k++) {
+      let s = ZERO;
+      for (const c of cases) s = add(s, mul(c.w, mul(Fr(choose(N, k)), mul(pow(c.p, k), pow(sub(ONE, c.p), N - k)))));
+      dist.push(s);
+    }
+    const atLeastN = (n) => cases.reduce((a, c) => add(a, mul(c.w, sub(ONE, pow(sub(ONE, c.p), n)))), ZERO);
+    const atLeast1 = atLeastN(N);
+    const ceiling = cases.reduce((a, c) => (isZero(c.p) ? a : add(a, c.w)), ZERO); /* 生无限多只最多能到的把握 */
+    let n90 = null;
+    if (cmp(ceiling, Fr(9, 10)) < 0) n90 = 'never';
+    else { for (let n = 1; n <= MAX_N90; n++) { if (cmp(atLeastN(n), Fr(9, 10)) >= 0) { n90 = n; break; } } if (n90 == null) n90 = '>' + MAX_N90; }
+    const p = cases.reduce((a, c) => add(a, mul(c.w, c.p)), ZERO);
+    return { dist, atLeast1, expected: mul(p, Fr(N)), n90, ceiling, cases: cases.length, iid: sub(ONE, pow(sub(ONE, p), N)) };
+  }
+  /* 100 只格子：最大余数法分到整数 */
+  function hundred(rows) {
+    const base = rows.map((r) => { const x = mul(r.all, Fr(100)); return { name: r.name, k: r.k, n: Number(x.n / x.d), rem: Fr(x.n % x.d, x.d) }; });
+    let left = 100 - base.reduce((a, b) => a + b.n, 0);
+    const order = base.map((b, i) => i).sort((i, j) => cmp(base[j].rem, base[i].rem) || i - j);
+    for (const i of order) { if (left <= 0) break; base[i].n++; left--; }
+    return base.filter((b) => b.n > 0).map((b) => ({ name: b.name, k: b.k, n: b.n }));
+  }
+  function punnett(P) {
+    const m = P.cats.mom, f = P.cats.dad;
+    const mg = m.O === 'oo' ? [['o', ONE]] : m.O === 'OO' ? [['O', ONE]] : [['O', HALF], ['o', HALF]];
+    const dg = [[f.O, HALF], ['Y', HALF]];
+    const cells = [];
+    for (const [a, pa] of mg) for (const [b, pb] of dg) {
+      const sex = b === 'Y' ? 'male' : 'female';
+      const nO = (a === 'O' ? 1 : 0) + (b === 'O' ? 1 : 0);
+      const look = sex === 'male' ? (a === 'O' ? '橘' : '不橘') : nO === 2 ? '橘' : nO === 1 ? '橘黑相间' : '不橘';
+      cells.push({ mom: a, dad: b, sex, look, p: mul(pa, pb) });
+    }
+    return { mg: mg.map((x) => ({ a: x[0], p: x[1] })), dg: dg.map((x) => ({ a: x[0], p: x[1] })), cells };
+  }
+
+  const tName = (t) => (TARGETS.find((x) => x[0] === t) || [t, t])[1];
+  const who = (P, w) => (P.cats[w].name ? (w === 'mom' ? '妈妈' : '爸爸') + '「' + P.cats[w].name + '」' : w === 'mom' ? '妈妈' : '爸爸');
+
+  function calculate(s) {
+    const { P, errs } = parse(s);
+    if (errs.length) return { ok: false, errs, P };
+    const { rows, loci } = distribution(P);
+    const T = targetProb(rows, P.target);
+    const L = litterStats(P, loci, P.target, P.litter);
+    const R = { ok: true, P, rows, loci, T, L, grid: hundred(rows), pun: punnett(P), target: P.target, targetName: tName(P.target) };
+    R.headline = headline(R); R.facts = facts(R);
+    return R;
+  }
+  function headline(R) {
+    const t = R.targetName, N = R.P.litter;
+    if (isZero(R.T.all)) return '按这两只猫的毛色，生不出' + t + '。';
+    if (cmp(R.T.all, ONE) === 0) return '这一窝每只都是' + t + '。';
+    return '每只小猫是' + t + '的机会 ' + pct(R.T.all) + '；一窝 ' + N + ' 只，至少有一只的机会 ' + pct(R.L.atLeast1) + '。';
+  }
+  function facts(R) {
+    const out = [];
+    const T = R.T;
+    if (cmp(T.female, T.male) !== 0) out.push('分公母看：母猫里 ' + pct(T.female) + '，公猫里 ' + pct(T.male) + '。');
+    if ((R.target === 'calico' || R.target === 'tortie') && isZero(T.male) && !isZero(T.female)) out.push('公猫是 0：橘色长在 X 染色体上，橘黑相间要两条 X 一条带橘一条不带，公猫只有一条 X。');
+    if (!isZero(T.all) && cmp(T.all, ONE) < 0) {
+      const n90 = R.L.n90;
+      out.push('平均一窝 ' + R.P.litter + ' 只里有 ' + dec(R.L.expected, 2) + ' 只；想有九成把握至少一只，' + (n90 === 'never' ? '生多少只都到不了：' + pct(sub(ONE, R.L.ceiling)) + ' 的可能是爸妈根本没藏着，那样一只也不会有。' : typeof n90 === 'number' ? '要生到 ' + n90 + ' 只。' : '要超过 ' + MAX_N90 + ' 只。'));
+      if (R.L.cases > 1 && cmp(R.L.atLeast1, R.L.iid) !== 0) out.push('爸妈藏没藏着对整窝是同一回事，所以至少一只是 ' + pct(R.L.atLeast1) + '，比把每只当成互不相干算的 ' + pct(R.L.iid) + ' 低。');
+    }
+    const top = R.rows[0];
+    out.push('最常见的是「' + top.name + '」，每只 ' + pct(top.all) + '；一共可能出 ' + R.rows.length + ' 种毛色。');
+    const hid = [];
+    for (const w of ['mom', 'dad']) { const c = R.P.cats[w]; if (c.W === 'yes') hid.push(who(R.P, w)); }
+    if (hid.length) out.push(hid.join('、') + '是白猫，底下的颜色看不出来，橘色、深浅这些是按你猜的填的。');
+    return out;
+  }
+
+  /* —— 建议：只换一只猫的一项外观，看想要的颜色能不能多一些 —— */
+  function optLabel(w, l, v) { const opts = l === 'O' ? OPT[w + 'O'] : OPT[l]; return (opts.find((x) => x[0] === v) || [v, v])[1]; }
+  function suggestions(s, R) {
+    if (!R || !R.ok) return [];
+    const base = R.T.all, list = [];
+    let order = 0;
+    for (const w of ['mom', 'dad']) for (const l of LOCI) {
+      const opts = l === 'O' ? OPT[w + 'O'] : OPT[l];
+      for (const [v] of opts) {
+        order++;
+        if (v === s[w][l]) continue;
+        const t = JSON.parse(JSON.stringify(s)); t[w][l] = v;
+        const r = calculate(t);
+        if (!r.ok || cmp(r.T.all, base) <= 0) continue;
+        list.push({ w, l, v, p: r.T.all, order });
+      }
+    }
+    list.sort((a, b) => cmp(b.p, a.p) || a.order - b.order);
+    return list.slice(0, 3).map((x) => ({
+      w: x.w, l: x.l, v: x.v, p: x.p,
+      text: '换一只「' + optLabel(x.w, x.l, x.v) + '」的' + (x.w === 'mom' ? '妈妈' : '爸爸') + '（其余照旧）：' + R.targetName + '从 ' + pct(base) + ' 到 ' + pct(x.p),
+      apply: (st) => { st[x.w][x.l] = x.v; return st; },
+    }));
+  }
+
+  /* —— 导出 —— */
+  const HEAD = ['毛色', '每只小猫', '母猫里', '公猫里', '一窝平均几只'];
+  function tableRows(R) { return R.rows.map((r) => [r.name, pct(r.all), pct(r.female), pct(r.male), dec(mul(r.all, Fr(R.P.litter)), 2)]); }
+  const csvCell = (v) => { const t = String(v); return /[",\n\r]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+  function toCSV(R, stamp) {
+    const lines = ['导出时间,' + csvCell(stamp), HEAD.join(',')];
+    tableRows(R).forEach((r) => lines.push(r.map(csvCell).join(',')));
+    return '\ufeff' + lines.join('\n') + '\n';
+  }
+  function catDesc(P, w) {
+    const c = P.cats[w];
+    const parts = [optLabel(w, 'W', c.W), optLabel(w, 'O', c.O), optLabel(w, 'D', c.D), optLabel(w, 'B', c.B), optLabel(w, 'A', c.A), optLabel(w, 'S', c.S)];
+    const car = Object.keys(CARRY).filter((l) => c[l] === (l === 'W' ? 'yes' : 'dom')).map((l) => CARRY_NAME[l] + ' ' + pct(c[CARRY[l]], 0));
+    return who(P, w) + '：' + parts.join('、') + (car.length ? '（' + car.join('，') + '）' : '');
+  }
+  function toMD(R, stamp, sgs) {
+    const L = ['# 三花身上那块橘' + (R.P.label ? '：' + R.P.label : ''), '', '导出时间：' + stamp + '。', '', '**' + R.headline + '**', ''];
+    R.facts.forEach((f) => L.push('- ' + f));
+    L.push('', '## 两只猫', '', '- ' + catDesc(R.P, 'mom'), '- ' + catDesc(R.P, 'dad'), '', '## 每种毛色', '', '| ' + HEAD.join(' | ') + ' |', '|' + HEAD.map(() => '---').join('|') + '|');
+    tableRows(R).forEach((r) => L.push('| ' + r.join(' | ') + ' |'));
+    L.push('', '## 一窝 ' + R.P.litter + ' 只里有几只' + R.targetName, '');
+    R.L.dist.forEach((p, k) => L.push('- ' + k + ' 只：' + pct(p)));
+    if (sgs && sgs.length) { L.push('', '## 换一只猫试试', ''); sgs.forEach((g) => L.push('- ' + g.text)); }
+    L.push('', '> 只看毛色遗传的 6 个常见位点，性别各半、各位点互不影响；「藏着…的把握」是你自己估的。不算 XXY 公三花、肉桂色、重点色、金吉拉等。默认是虚构例子。');
+    return L.join('\n') + '\n';
+  }
+  function toJSON(s, R, stamp) {
+    return JSON.stringify({ app: '三花身上那块橘', exported_at: stamp, input: s, result: R && R.ok ? {
+      target: R.target, target_name: R.targetName, per_kitten: pct(R.T.all, 2), female: pct(R.T.female, 2), male: pct(R.T.male, 2),
+      litter: R.P.litter, at_least_one: pct(R.L.atLeast1, 2), expected: dec(R.L.expected, 2), n90: R.L.n90,
+      exact: { n: R.T.all.n.toString(), d: R.T.all.d.toString() },
+      rows: R.rows.map((r) => ({ name: r.name, all: pct(r.all, 2), female: pct(r.female, 2), male: pct(r.male, 2) })),
+    } : null }, null, 2);
+  }
+
+  const API = { Fr, add, sub, mul, cmp, pow, toNum, pct, dec, ONE, ZERO, LOCI, CARRY, OPT, LOCUS_NAME, CARRY_NAME, TARGETS, TARGET_PRED, MAX_LITTER, MAX_N90,
+    DEFAULT, PRESETS, parse, distribution, targetProb, targetDirect, parentCases, litterStats, locusDist, hundred, punnett, phenoName, calculate, suggestions, HEAD, tableRows, toCSV, toMD, toJSON, optLabel, catDesc };
+  if (typeof module !== 'undefined' && module.exports) module.exports = API;
+  else root.AppCore = API;
+})(typeof window !== 'undefined' ? window : this);
+
+  </script>
+  <script>
+/* 三花身上那块橘 · 界面层 */
+(function () {
+  'use strict';
+  const C = window.AppCore;
+  const KEY = 'calico-orange-patch:v1';
+  const NAME = '三花身上那块橘';
+  const TOP = ['label', 'target', 'litter'];
+  const CF = ['name', 'W', 'Wc', 'O', 'D', 'Dc', 'B', 'Bc', 'A', 'Ac', 'S'];
+  const copy = (o) => JSON.parse(JSON.stringify(o));
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const FF = '"PingFang SC","Microsoft YaHei",sans-serif';
+  let state = copy(C.DEFAULT);
+  let last = null, lastSg = [];
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* 隐私模式忽略 */ } }
+  function load() {
+    try {
+      const o = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!o || typeof o !== 'object' || Array.isArray(o)) return null;
+      const s = {};
+      for (const k of TOP) { if (o[k] != null && typeof o[k] === 'object') return null; s[k] = o[k] == null ? '' : String(o[k]).slice(0, 60); }
+      for (const w of ['mom', 'dad']) {
+        const x = o[w];
+        if (!x || typeof x !== 'object' || Array.isArray(x)) return null;
+        s[w] = {};
+        for (const f of CF) { if (x[f] != null && typeof x[f] === 'object') return null; s[w][f] = x[f] == null ? '' : String(x[f]).slice(0, 60); }
+      }
+      return s;
+    } catch (e) { return null; }
+  }
+
+  /* —— 毛色画法：一个色块代表一种外观 —— */
+  const COL = { black: '#26211f', blue: '#8a97a6', choc: '#6b3f26', lilac: '#b9a5aa', orange: '#e0892c', cream: '#efcf98', white: '#ffffff' };
+  function base(k) { return k.choc ? (k.dil ? COL.lilac : COL.choc) : (k.dil ? COL.blue : COL.black); }
+  function cols(k) {
+    if (k.white) return [[COL.white, 1]];
+    const red = k.dil ? COL.cream : COL.orange;
+    const wf = { ss: 0, Ss: 0.3, SS: 0.6 }[k.s];
+    const main = k.o === 'orange' ? [[red, 1]] : k.o === 'tortie' ? [[base(k), 0.5], [red, 0.5]] : [[base(k), 1]];
+    return main.map(([c, f]) => [c, f * (1 - wf)]).concat(wf ? [[COL.white, wf]] : []);
+  }
+  function cssBg(k) {
+    const c = cols(k); if (c.length === 1) return c[0][0];
+    let a = 0; return 'conic-gradient(' + c.map(([col, f]) => { const s = a; a += f * 360; return col + ' ' + s + 'deg ' + a + 'deg'; }).join(',') + ')';
+  }
+  function drawDot(g, x, y, r, k, ring) {
+    let a = -Math.PI / 2;
+    for (const [col, f] of cols(k)) { g.fillStyle = col; g.beginPath(); g.moveTo(x, y); g.arc(x, y, r, a, a + f * Math.PI * 2); g.closePath(); g.fill(); a += f * Math.PI * 2; }
+    g.lineWidth = ring ? 4 : 1; g.strokeStyle = ring ? '#2a2522' : '#cbbfae'; g.beginPath(); g.arc(x, y, r - (ring ? 2 : 0.5), 0, Math.PI * 2); g.stroke();
+  }
+  function parentLook(w, c) {
+    const oMap = w === 'mom' ? { oo: 'non', Oo: 'tortie', OO: 'orange' } : { o: 'non', O: 'orange' };
+    return { white: c.W === 'yes', o: oMap[c.O] || 'non', dil: c.D === 'rec', choc: c.B === 'rec', tabby: c.A === 'dom', s: ({ ss: 1, Ss: 1, SS: 1 })[c.S] ? c.S : 'ss' };
+  }
+
+  /* —— 两只猫的卡片 —— */
+  function sel(id, opts, v) { return '<select id="' + id + '">' + opts.map((o) => '<option value="' + o[0] + '"' + (o[0] === v ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join('') + '</select>'; }
+  function buildCat(w) {
+    const c = state[w], W = w === 'mom' ? '妈妈（母猫）' : '爸爸（公猫）';
+    const f = (l, opts) => '<div class="fld"><label for="' + w + '-' + l + '">' + C.LOCUS_NAME[l] + '</label>' + sel(w + '-' + l, opts, c[l]) + '</div>';
+    const car = (l) => '<div class="car" id="' + w + '-' + l + 'c-box"><label for="' + w + '-' + C.CARRY[l] + '">' + C.CARRY_NAME[l] + '（%）</label><input id="' + w + '-' + C.CARRY[l] + '" inputmode="numeric" value="' + esc(c[C.CARRY[l]]) + '"></div>';
+    $('cat-' + w).innerHTML = '<div class="hd"><i class="sw" id="' + w + '-sw"></i><b>' + W + '</b><input id="' + w + '-name" maxlength="20" placeholder="名字（可空）" value="' + esc(c.name) + '"></div>' +
+      f('W', C.OPT.W) + car('W') + f('O', C.OPT[w + 'O']) + f('D', C.OPT.D) + car('D') + f('B', C.OPT.B) + car('B') + f('A', C.OPT.A) + car('A') + f('S', C.OPT.S);
+  }
+  function paintCats() {
+    for (const w of ['mom', 'dad']) {
+      const c = state[w];
+      for (const l of Object.keys(C.CARRY)) $(w + '-' + l + 'c-box').style.display = c[l] === (l === 'W' ? 'yes' : 'dom') ? '' : 'none';
+      $(w + '-sw').style.background = cssBg(parentLook(w, c));
+    }
+  }
+  function fillTop() {
+    $('target').innerHTML = C.TARGETS.map((t) => '<option value="' + t[0] + '">' + esc(t[1]) + '</option>').join('');
+    TOP.forEach((k) => { $(k).value = state[k]; });
+  }
+  function buildAll() { fillTop(); buildCat('mom'); buildCat('dad'); }
+
+  function tblHTML(R) {
+    const pred = C.TARGET_PRED[R.target];
+    let h = '<tr>' + C.HEAD.map((x) => '<th>' + esc(x) + '</th>').join('') + '</tr>';
+    C.tableRows(R).forEach((r, i) => { h += '<tr' + (pred(R.rows[i].k) ? ' class="hit"' : '') + '>' + r.map((v, j) => '<td>' + (j === 0 ? '<i class="sw" style="width:12px;height:12px;display:inline-block;vertical-align:-1px;margin-right:5px;background:' + cssBg(R.rows[i].k) + '"></i>' : '') + esc(v) + '</td>').join('') + '</tr>'; });
+    return h;
+  }
+  function punHTML(R) {
+    const P = R.pun, nm = { O: 'X橘', o: 'X不橘', Y: 'Y' };
+    let h = '<tr><th></th>' + P.dg.map((d) => '<th>爸爸给 ' + nm[d.a] + '</th>').join('') + '</tr>';
+    P.mg.forEach((m) => {
+      h += '<tr><th>妈妈给 ' + nm[m.a] + (P.mg.length > 1 ? '（一半）' : '') + '</th>';
+      P.dg.forEach((d) => { const c = P.cells.find((x) => x.mom === m.a && x.dad === d.a); h += '<td>' + (c.sex === 'male' ? '公' : '母') + '·' + c.look + '<small>' + C.pct(c.p) + '</small></td>'; });
+      h += '</tr>';
+    });
+    return h;
+  }
+  function barsHTML(R) {
+    const mx = R.L.dist.reduce((a, p) => Math.max(a, C.toNum(p)), 0) || 1;
+    return R.L.dist.map((p, k) => '<div class="br"><span>' + k + ' 只</span><div><i style="width:' + (C.toNum(p) / mx * 100) + '%"></i></div><span>' + C.pct(p) + '</span></div>').join('');
+  }
+
+  function render() {
+    paintCats();
+    document.querySelectorAll('.bad').forEach((e) => e.classList.remove('bad'));
+    const R = C.calculate(state);
+    last = R; save();
+    if (!R.ok) {
+      R.errs.forEach((e) => { const el = $(e.f); if (el) el.classList.add('bad'); });
+      $('error').textContent = R.errs.map((e) => e.m).join(' '); $('error').style.display = 'block';
+      $('out').style.display = 'none'; lastSg = []; return;
+    }
+    $('error').style.display = 'none'; $('error').textContent = ''; $('out').style.display = '';
+    $('title').textContent = R.P.label ? R.P.label + ' · ' + R.targetName : '想要' + R.targetName;
+    $('big').textContent = R.headline;
+    $('facts').innerHTML = R.facts.map((f) => '<li>' + esc(f) + '</li>').join('');
+    const pred = C.TARGET_PRED[R.target];
+    $('grid').innerHTML = R.grid.map((g) => Array(g.n).fill('<i class="' + (pred(g.k) ? 'hit' : '') + '" style="background:' + cssBg(g.k) + '" title="' + esc(g.name) + '"></i>').join('')).join('');
+    $('legend').innerHTML = R.grid.map((g) => '<span><i style="background:' + cssBg(g.k) + '"></i>' + esc(g.name) + ' ' + g.n + '</span>').join('') + (R.grid.length < R.rows.length ? '<span class="muted">另有 ' + (R.rows.length - R.grid.length) + ' 种不到半只，没画</span>' : '');
+    $('pun').innerHTML = punHTML(R);
+    $('barsTitle').textContent = '一窝 ' + R.P.litter + ' 只里有几只' + R.targetName;
+    $('bars').innerHTML = barsHTML(R);
+    $('tbl').innerHTML = tblHTML(R);
+    lastSg = C.suggestions(state, R);
+    $('sugCard').style.display = lastSg.length ? '' : 'none';
+    $('sugs').innerHTML = lastSg.map((g, i) => '<div class="sug"><span>' + esc(g.text) + '</span><button class="ghost" data-sg="' + i + '">代进去</button></div>').join('');
+  }
+
+  /* —— 结果卡 PNG —— */
+  function wrap(g, text, maxW) {
+    const out = []; let line = '';
+    for (const ch of text) { if (g.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch; }
+    if (line) out.push(line); return out;
+  }
+  function cardCanvas(R) {
+    const W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const g = cv.getContext('2d');
+    g.fillStyle = '#f3efe8'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#3a2a20'; g.fillRect(0, 0, W, 330);
+    g.textBaseline = 'top'; g.fillStyle = '#fbf3e8';
+    g.font = 'bold 50px ' + FF; g.fillText(NAME, 60, 48);
+    g.font = '28px ' + FF; g.fillStyle = '#d7c6b4';
+    let y = 118;
+    for (const l of wrap(g, (R.P.label ? R.P.label + ' · ' : '') + '想要' + R.targetName, W - 120).slice(0, 2)) { g.fillText(l, 60, y); y += 38; }
+    g.font = 'bold 36px ' + FF; g.fillStyle = '#ffd27a';
+    const hl = wrap(g, R.headline, W - 120); const hlMax = Math.max(1, Math.floor((322 - y - 8) / 48));
+    y += 8; hl.slice(0, hlMax).forEach((l, i) => g.fillText(i === hlMax - 1 && hl.length > hlMax ? l.slice(0, -1) + '…' : l, 60, y + i * 48));
+    /* 100 格 */
+    y = 370; g.fillStyle = '#2a2522'; g.font = 'bold 28px ' + FF; g.fillText('如果生 100 只', 60, y);
+    const pred = C.TARGET_PRED[R.target];
+    const dots = []; R.grid.forEach((x) => { for (let i = 0; i < x.n; i++) dots.push(x.k); });
+    const r = 20, step = 48, gx = 60 + r, gy = y + 50 + r;
+    dots.forEach((k, i) => drawDot(g, gx + (i % 20) * step, gy + Math.floor(i / 20) * step, r, k, pred(k)));
+    y = gy + 5 * step - r + 16;
+    /* 图例 */
+    g.font = '22px ' + FF; let lx = 60, ly = y;
+    for (const x of R.grid) {
+      const t = x.name + ' ' + x.n, w = g.measureText(t).width + 40;
+      if (lx + w > W - 60) { lx = 60; ly += 34; }
+      if (ly > y + 34 * 3) break;
+      drawDot(g, lx + 11, ly + 13, 11, x.k, false); g.fillStyle = '#2a2522'; g.fillText(t, lx + 28, ly); lx += w + 10;
+    }
+    y = ly + 56;
+    /* 一窝分布 */
+    g.font = 'bold 28px ' + FF; g.fillStyle = '#2a2522'; const bt = wrap(g, '一窝 ' + R.P.litter + ' 只里有几只' + R.targetName, W - 120); bt.slice(0, 2).forEach((l) => { g.fillText(l, 60, y); y += 38; }); y += 8;
+    const mx = R.L.dist.reduce((a, p) => Math.max(a, C.toNum(p)), 0) || 1;
+    const rowH = Math.min(34, Math.floor((H - 250 - y) / R.L.dist.length));
+    g.font = Math.min(22, rowH - 6) + 'px ' + FF;
+    R.L.dist.forEach((p, k) => {
+      const yy = y + k * rowH; g.fillStyle = '#2a2522'; g.textAlign = 'left'; g.fillText(k + ' 只', 60, yy);
+      g.fillStyle = '#f1e7da'; g.fillRect(150, yy + 2, 700, rowH - 10); g.fillStyle = '#c06a24'; g.fillRect(150, yy + 2, 700 * C.toNum(p) / mx, rowH - 10);
+      g.fillStyle = '#2a2522'; g.textAlign = 'right'; g.fillText(C.pct(p), W - 60, yy); g.textAlign = 'left';
+    });
+    y += R.L.dist.length * rowH + 20;
+    /* 要点 */
+    g.font = '22px ' + FF; g.fillStyle = '#5b524b';
+    for (const f of R.facts) { for (const l of wrap(g, '· ' + f, W - 120)) { if (y > H - 96) break; g.fillText(l, 60, y); y += 30; } }
+    g.font = '18px ' + FF; g.fillStyle = '#8a7e73';
+    g.fillText('按经典遗传规律推的机会，不是预测某一窝；6 个常见位点，不算 XXY 公三花等少见情形。', 60, H - 56);
+    return cv;
+  }
+
+  function stamp() { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+  function download(name, blob) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+
+  /* —— 事件 —— */
+  function onField(e) {
+    const id = e.target.id; if (!id) return;
+    if (TOP.includes(id)) state[id] = e.target.value;
+    else { const m = /^(mom|dad)-(\w+)$/.exec(id); if (!m || !CF.includes(m[2])) return; state[m[1]][m[2]] = e.target.value; }
+    render();
+  }
+  document.addEventListener('input', onField);
+  document.addEventListener('change', (e) => { if (e.target.tagName === 'SELECT') onField(e); });
+  $('sugs').addEventListener('click', (e) => { const b = e.target.closest('button[data-sg]'); if (!b) return; const g = lastSg[+b.dataset.sg]; if (!g) return; g.apply(state); buildAll(); render(); });
+  $('presets').innerHTML = C.PRESETS.map((p, i) => '<button class="ghost" data-pre="' + i + '">' + esc(p[0]) + '</button>').join('');
+  $('presets').addEventListener('click', (e) => { const b = e.target.closest('button[data-pre]'); if (!b) return; state = copy(C.PRESETS[+b.dataset.pre][1]); buildAll(); render(); });
+  $('reset').addEventListener('click', () => { state = copy(C.DEFAULT); buildAll(); render(); });
+  $('dlCSV').addEventListener('click', () => { if (last && last.ok) download(NAME + '.csv', new Blob([C.toCSV(last, stamp())], { type: 'text/csv;charset=utf-8' })); });
+  $('dlMD').addEventListener('click', () => { if (last && last.ok) download(NAME + '.md', new Blob([C.toMD(last, stamp(), lastSg)], { type: 'text/markdown;charset=utf-8' })); });
+  $('dlJSON').addEventListener('click', () => { download(NAME + '-备份.json', new Blob([C.toJSON(state, last, stamp())], { type: 'application/json' })); });
+  $('dlPNG').addEventListener('click', () => { if (last && last.ok) cardCanvas(last).toBlob((b) => download(NAME + '-1080x1350.png', b), 'image/png'); });
+
+  state = load() || copy(C.DEFAULT);
+  buildAll(); render();
+  window.__ex = { state: () => state, last: () => last && last.ok, DEFAULT: C.DEFAULT, presets: C.PRESETS };
+})();
+
+  </script>
+</body>
+</html>
